@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gavin Designs | Creative Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0c0c0c;
+    --surface: #151515;
+    --text: #ffffff;
+    --muted: #8a8a8a;
+    --border: rgba(255,255,255,0.06);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+}
+
+/* ===== NAV ===== */
+header {
+    position:fixed;
+    width:100%;
+    padding:1.5rem 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(12,12,12,0.7);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.logo-text {
+    font-size:0.8rem;
+    letter-spacing:2px;
+    font-weight:600;
+}
+
+nav a {
+    text-decoration:none;
+    margin-left:2rem;
+    font-size:0.75rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    transition:0.3s;
+}
+
+nav a:hover {
+    color:var(--text);
+}
+
+/* ===== HERO ===== */
+.hero {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 10%;
+}
+
+.hero-logo img {
+    height:220px;
+    margin-bottom:3rem;
+    filter: drop-shadow(0 0 30px rgba(255,255,255,0.05));
+}
+
+.hero h1 {
+    font-size:clamp(2.5rem, 7vw, 5rem);
+    font-weight:900;
+    letter-spacing:-2px;
+    margin-bottom:1rem;
+}
+
+.hero p {
+    color:var(--muted);
+    font-size:1rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+/* ===== WORK ===== */
+.work {
+    padding:120px 10%;
+}
+
+.work h2 {
+    font-size:2rem;
+    margin-bottom:3rem;
+    font-weight:600;
+}
+
+.work-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+    gap:30px;
+}
+
+.work-item {
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+    background:var(--surface);
+    cursor:pointer;
+    transition:0.4s ease;
+}
+
+.work-item img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.75;
+    transition:0.6s ease;
+}
+
+.work-item:hover img {
+    transform:scale(1.04);
+    opacity:1;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+    padding:120px 10%;
+    border-top:1px solid var(--border);
+}
+
+.contact h2 {
+    font-size:2.5rem;
+    margin-bottom:1.5rem;
+}
+
+.contact p {
+    color:var(--muted);
+    margin-bottom:3rem;
+    max-width:500px;
+}
+
+.form input,
+.form textarea {
+    width:100%;
+    padding:18px;
+    margin-bottom:20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:#fff;
+    font-family:inherit;
+}
+
+.form input:focus,
+.form textarea:focus {
+    outline:none;
+    border-color:#444;
+}
+
+.button {
+    padding:16px 28px;
+    background:#fff;
+    color:#000;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.button:hover {
+    opacity:0.85;
+}
+
+/* ===== LIGHTBOX ===== */
+#lightbox {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+#lightbox img {
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    padding:80px;
+    text-align:center;
+    color:#555;
+    font-size:0.75rem;
+    letter-spacing:2px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+    .hero-logo img { height:180px; }
+    .work, .contact { padding:100px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-text">GAVIN DESIGNS</div>
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-logo">
+        <img src="gavin logo design.png" alt="Gavin Designs Logo">
+    </div>
+    <h1>Bold Identity.</h1>
+    <p>Premium Graphic Design Studio</p>
+</section>
+
+<section id="work" class="work">
+    <h2>Selected Work</h2>
+    <div class="work-grid">
+        <div class="work-item" onclick="openLightbox('jamauto.jpg')">
+            <img src="jamauto.jpg">
+        </div>
+        <div class="work-item" onclick="openLightbox('Logo design 2.jpg')">
+            <img src="Logo design 2.jpg">
+        </div>
+        <div class="work-item" onclick="openLightbox('20210716_135437.jpg')">
+            <img src="20210716_135437.jpg">
+        </div>
+        <div class="work-item" onclick="openLightbox('20201027_200020.jpg')">
+            <img src="20201027_200020.jpg">
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Let’s create something powerful.</h2>
+    <p>Tell me about your project and I’ll respond directly on WhatsApp.</p>
+
+    <div class="form">
+        <input type="text" id="wa-name" placeholder="Full Name">
+        <textarea id="wa-desc" rows="4" placeholder="Project Description"></textarea>
+        <button class="button" onclick="launchWhatsApp()">Send Message</button>
+    </div>
+</section>
+
+<div id="lightbox" onclick="this.style.display='none'">
+    <img id="lb-img">
+</div>
+
+<footer>
+    © 2026 GAVIN DESIGNS • KINGSTON, JM
+</footer>
+
+<script>
+function openLightbox(src){
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lightbox').style.display = 'flex';
+}
+
+function launchWhatsApp(){
+    const name = document.getElementById('wa-name').value.trim();
+    const desc = document.getElementById('wa-desc').value.trim();
+    const phone = "18768521897";
+
+    if(!name || !desc){
+        alert("Please fill in your details.");
+        return;
+    }
+
+    const message = `Hi Gavin! I'm ${name}. I have a project: ${desc}`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
